@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="base::layout(~{::section})">
+<head>
+    <meta charset="UTF-8">
+    <title>SignUp</title>
+</head>
+<body>
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <div class="my-card mt-2">
+                    <h1 class="text-center">
+                        Register Here !!
+                    </h1>
+
+                    <form novalidate th:action="@{/do_register}" method="post" th:object="${user}">
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label for="name_field" class="form-label">Your Name</label>
+                            <input
+                                    th:field="*{name}"
+                                    type="text"
+                                    class="form-control"
+                                    th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"
+                                    id="name_field"
+                                    placeholder="Enter your name here...."
+                            />
+                            <div class="invalid-feedback" th:errors="*{name}"></div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email_field" class="form-label">Enter your e-mail</label>
+                            <input
+                                    th:field="*{email}"
+                                    type="email"
+                                    class="form-control"
+                                    th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                                    id="email_field"
+                                    placeholder="youremail@gmail.com"
+                            />
+                            <div class="invalid-feedback" th:errors="*{email}"></div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label for="pass_field" class="form-label">Password</label>
+                            <input
+                                    th:field="*{password}"
+                                    type="password"
+                                    class="form-control"
+                                    th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
+                                    id="pass_field"
+                                    placeholder="Enter password here..."
+                            />
+                            <div class="invalid-feedback" th:errors="*{password}"></div>
+                        </div>
+
+                        <!-- About -->
+                        <div class="form-group">
+                            <label class="form-label">Description </label>
+                            <textarea th:field="*{about}" rows="6"
+                                      class="form-control"
+                                      placeholder="Write something here..."></textarea>
+                        </div>
+
+                        <!-- Terms -->
+                        <div class="form-group form-check m-2">
+                            <input type="checkbox" class="form-check-input" id="agreement" name="agreement" />
+                            <label for="agreement">Accept terms and conditions</label>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="container mt-2 d-flex justify-content-between">
+                            <button type="submit" class="btn btn-primary fw-medium">Submit</button>
+                            <button type="reset" class="btn btn-warning fw-medium">Reset</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
